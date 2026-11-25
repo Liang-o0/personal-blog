@@ -164,25 +164,17 @@ export const integ: IntegrationUserConfig = {
       className: 'zoomable'
     }
   },
-  // Comment system - Using Giscus instead of Waline
+  // Comment system - Waline, self-hosted at comment.britliang.top
   waline: {
-    enable: false // Disabled, using Giscus instead
-    // Server service link
-    //server: 'https://astro-theme-pure-waline.arthals.ink/',
-    // Show meta info for comments
-    //showMeta: false,
-    // Refer https://waline.js.org/en/guide/features/emoji.html
-    //emoji: ['bmoji', 'weibo'],
-    // Refer https://waline.js.org/en/reference/client/props.html
-    //additionalConfigs: {
-    // search: false,
-    //pageview: true,
-    //comment: true,
-    //locale: {
-    //reaction0: 'Like',
-    //placeholder: 'Welcome to comment. (Email to receive replies. Login is unnecessary)'
-    //},
-    //imageUploader: false
+    enable: true,
+    server: 'https://comment.britliang.top',
+    // Emoji preset names are resolved against npmCDN (jsdelivr by default).
+    emoji: ['weibo'],
+    additionalConfigs: {
+      lang: 'zh-CN'
+    }
+    // More client options: https://waline.js.org/en/reference/client/props.html
+    // (search, pageview, reaction, placeholder, imageUploader, ...)
   },
   // Giscus comment system configuration
   // Disabled: the theme default points at the upstream author's Discussions repo,

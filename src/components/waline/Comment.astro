@@ -5,12 +5,18 @@ import '@waline/client/style'
 
 import { cn } from 'astro-pure/utils'
 
-const { class: className } = Astro.props
+interface Props {
+  class?: string
+  /** Comment thread identifier; falls back to Waline's URL-based path. */
+  path?: string
+}
+
+const { class: className, path } = Astro.props
 ---
 
 {
   config.integ.waline.enable && (
-    <comment-component>
+    <comment-component data-waline-path={path}>
       <div id='waline' class={cn('not-prose', className)}>
         Comment seems to stuck. Try to refresh?✨
       </div>
@@ -42,12 +48,17 @@ const { class: className } = Astro.props
         (preset) => `${config.npmCDN}/@waline/emojis@1.2.0/${preset}` as WalineEmojiPresets
       )
 
+      // `path` identifies the comment thread. Blog posts pass their historical
+      // `/posts/<slug>/` path so threads created by the previous blog still match.
+      const path = (this as HTMLElement).dataset.walinePath
+
       walineInit({
         el: 'comment-component #waline',
         serverURL: walineConfig.server || '',
         emoji,
         reaction: ['/icons/heart-item.svg'],
-        ...walineConfig.additionalConfigs
+        ...walineConfig.additionalConfigs,
+        ...(path ? { path } : {})
       })
     }
   }
