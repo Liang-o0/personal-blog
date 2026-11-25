@@ -82,7 +82,7 @@ export const theme: ThemeUserConfig = {
     credits: true,
     /** Optional details about the social media accounts for this site. */
     social: [
-      { icon: 'github', label: 'GitHub', href: 'https://github.com/LemonAdorable' },
+      { icon: 'github', label: 'GitHub', href: 'https://github.com/Liang-o0' },
       { icon: 'rss', label: 'RSS', href: '/rss.xml' }
     ]
   },
@@ -121,8 +121,8 @@ export const integ: IntegrationUserConfig = {
     applyTip: [
       { name: 'Name', val: theme.title },
       { name: 'Desc', val: theme.description || 'Null' },
-      { name: 'Link', val: 'https://lemonadorable.github.io/' },
-      { name: 'Avatar', val: 'https://lemonadorable.github.io/favicon/favicon.gif' }
+      { name: 'Link', val: 'https://britliang.top/' },
+      { name: 'Avatar', val: 'https://britliang.top/favicon/favicon.gif' }
     ],
     // Cache avatars in `public/avatars/` to improve user experience.
     cacheAvatar: false
@@ -185,8 +185,11 @@ export const integ: IntegrationUserConfig = {
     //imageUploader: false
   },
   // Giscus comment system configuration
+  // Disabled: the theme default points at the upstream author's Discussions repo,
+  // so enabling it as-is would post this blog's comments into someone else's repo.
+  // Fill in your own repo/repoId/category/categoryId (https://giscus.app) to turn it on.
   giscus: {
-    enable: true,
+    enable: false,
     repo: 'LemonAdorable/lemonadorable.github.io',
     repoId: 'R_kgDOLJXF6A',
     category: 'Announcements',

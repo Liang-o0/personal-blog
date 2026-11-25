@@ -1,0 +1,26 @@
+# Old blog (Astro v5) -> new blog (Astro v6 / astro-pure)
+#
+# The previous site published posts at /posts/<slug>/ with lowercase slugs and a
+# trailing slash, plus series and pagination routes. The new site serves them at
+# /blog/<slug> without a trailing slash (slugs are pinned in each post's
+# frontmatter), so keep every old URL working with a permanent redirect.
+
+# Series archives -> category pages
+/posts/series/:id/*  /categories/:id  301
+/posts/series/:id    /categories/:id  301
+/posts/series        /blog            301
+
+# Pagination and page-size variants
+/posts/page/*        /blog             301
+/posts/size/*        /blog             301
+
+# Posts (both trailing-slash and bare forms)
+/posts/:slug/        /blog/:slug       301
+/posts/:slug         /blog/:slug       301
+
+# Post index
+/posts/              /blog             301
+/posts               /blog             301
+
+# Existing pages keep working at the new no-trailing-slash URLs
+/about/              /about           301

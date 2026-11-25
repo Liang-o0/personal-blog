@@ -1,0 +1,52 @@
+/*
+ * Answer reveal (ported from the previous blog).
+ *
+ * `rehype-answer-reveal.ts` splits "第N天答案：..." into div[data-answer-reveal] and
+ * marks the "今天的问题是：" block with [data-question-marker]. The whole effect is
+ * CSS-only: as the answer scrolls into view it fades and lifts into place, so the
+ * reader sees the question first. Browsers without scroll-driven animations simply
+ * show the answer.
+ */
+[data-question-marker] {
+  padding-inline-start: 0.85rem;
+  border-inline-start: 3px solid color-mix(in srgb, currentColor 35%, transparent);
+  font-weight: 600;
+  color: color-mix(in srgb, currentColor 92%, transparent);
+}
+
+.answer-reveal {
+  margin-block: 1.75rem;
+  padding: 1rem 1.15rem;
+  border-radius: 0.85rem;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  background: color-mix(in srgb, currentColor 4%, transparent);
+}
+
+.answer-reveal > :first-child {
+  margin-block-start: 0;
+}
+
+.answer-reveal > :last-child {
+  margin-block-end: 0;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .answer-reveal {
+      animation: answer-reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 35%;
+    }
+  }
+}
+
+@keyframes answer-reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

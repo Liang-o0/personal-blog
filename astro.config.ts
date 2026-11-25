@@ -7,6 +7,7 @@ import remarkMath from 'remark-math'
 import mermaid from 'astro-mermaid'
 import { typst } from 'astro-typst'
 // Local integrations
+import { rehypeAnswerReveal } from './src/plugins/rehype-answer-reveal.ts'
 import rehypeAutolinkHeadings from './src/plugins/rehype-auto-link-headings.ts'
 import remarkWikilinks from './src/plugins/remark-wikilinks.ts'
 // Shiki
@@ -30,7 +31,7 @@ export default defineConfig({
   compressHTML: true,
 
   // [Basic]
-  site: 'https://lemonadorable.github.io',
+  site: 'https://britliang.top',
   // Deploy to a sub path
   // https://astro-pure.js.org/docs/setup/deployment#platform-with-base-path
   // base: '/astro-pure/',
@@ -93,7 +94,8 @@ export default defineConfig({
           properties: { className: ['anchor'] },
           content: { type: 'text', value: '#' }
         }
-      ]
+      ],
+      rehypeAnswerReveal
     ],
     // https://docs.astro.build/en/guides/syntax-highlighting/
     shikiConfig: {
