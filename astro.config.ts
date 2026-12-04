@@ -1,11 +1,12 @@
 import { rehypeHeadingIds } from '@astrojs/markdown-remark'
+import mermaid from 'astro-mermaid'
 //import vercel from '@astrojs/vercel'
 import AstroPureIntegration from 'astro-pure'
+import { typst } from 'astro-typst'
 import { defineConfig, fontProviders } from 'astro/config'
 import rehypeKatex from 'rehype-katex'
 import remarkMath from 'remark-math'
-import mermaid from 'astro-mermaid'
-import { typst } from 'astro-typst'
+
 // Local integrations
 import { rehypeAnswerReveal } from './src/plugins/rehype-answer-reveal.ts'
 import rehypeAutolinkHeadings from './src/plugins/rehype-auto-link-headings.ts'
@@ -27,6 +28,10 @@ import config from './src/site.config.ts'
 
 // https://astro.build/config
 export default defineConfig({
+  devToolbar: {
+    enabled: false
+  },
+
   // [Performance]
   compressHTML: true,
 
@@ -64,26 +69,31 @@ export default defineConfig({
   // https://docs.astro.build/en/guides/fonts/
   fonts: [
     {
-      provider: fontProviders.fontshare(),
+      // Satoshi ships with the repo (src/assets/fonts) instead of being pulled
+      // from cdn.fontshare.com at build time. The hosted provider made clean
+      // installs unbuildable — `npm ci` wipes the font cache that lives in
+      // node_modules/.astro, and the rebuild then died with
+      // [CannotFetchFontFile] -> `fetch failed`. Vendoring the four woff2 files
+      // keeps Cloudflare Pages builds hermetic and offline-safe.
+      provider: fontProviders.local(),
       name: 'Satoshi',
       cssVariable: '--font-satoshi',
-      // Default included:
-      // weights: [400],
-      // styles: ["normal", "italics"],
-      // subsets: ["cyrillic-ext", "cyrillic", "greek-ext", "greek", "vietnamese", "latin-ext", "latin"],
-      // fallbacks: ["sans-serif"],
-      styles: ['normal', 'italic'],
-      weights: [400, 500],
-      subsets: ['latin']
+      fallbacks: ['sans-serif'],
+      // Provider-specific config always nests under `options`.
+      options: {
+        variants: [
+          { src: ['./src/assets/fonts/satoshi-400-normal.woff2'], weight: '400', style: 'normal' },
+          { src: ['./src/assets/fonts/satoshi-400-italic.woff2'], weight: '400', style: 'italic' },
+          { src: ['./src/assets/fonts/satoshi-500-normal.woff2'], weight: '500', style: 'normal' },
+          { src: ['./src/assets/fonts/satoshi-500-italic.woff2'], weight: '500', style: 'italic' }
+        ]
+      }
     }
   ],
 
   // [Markdown]
   markdown: {
-    remarkPlugins: [
-      remarkMath,
-      [remarkWikilinks, { basePath: '/blog' }]
-    ],
+    remarkPlugins: [remarkMath, [remarkWikilinks, { basePath: '/blog' }]],
     rehypePlugins: [
       [rehypeKatex, {}],
       rehypeHeadingIds,
@@ -160,8 +170,7 @@ export default defineConfig({
       minify: 'esbuild',
       cssMinify: 'esbuild',
       rollupOptions: {
-        output: {
-        }
+        output: {}
       }
     },
     ssr: {
