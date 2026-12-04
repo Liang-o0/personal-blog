@@ -6,6 +6,7 @@ import { Icon } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
 import LinkInsightList from '@/components/categories/LinkInsightList.astro'
 import KnowledgeIndexHero from '@/components/KnowledgeIndexHero.astro'
+import DescriptionBadge from '@/components/badges/DescriptionBadge.astro'
 import { buildCategoryInsights } from '@/utils/category-insights'
 import {
   getAllCategories,
@@ -167,6 +168,7 @@ const meta = {
                         <strong>{insight.title}</strong>
                         <small>{formatDate(insight.date)}</small>
                       </span>
+                      <DescriptionBadge description={post.data.description} />
                     </a>
                   )
                 })

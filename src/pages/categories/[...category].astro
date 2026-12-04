@@ -7,6 +7,7 @@ import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
 import { Icon } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
 import LinkInsightList from '@/components/categories/LinkInsightList.astro'
+import DescriptionBadge from '@/components/badges/DescriptionBadge.astro'
 import {
   buildCategoryInsights,
   type CategoryInsight,
@@ -247,6 +248,7 @@ const meta = {
                     <strong>{insight.title}</strong>
                     <small>{formatDate(insight.date)}</small>
                   </span>
+                  <DescriptionBadge description={post.data.description} />
                 </a>
               )
             })

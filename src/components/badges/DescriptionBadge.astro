@@ -1,0 +1,31 @@
+---
+/**
+ * Description badge — a small pill that mirrors the post `description`
+ * frontmatter verbatim on the trailing edge of a category row (`第12天`,
+ * `第1周总结`, `下周预告`, …). Renders nothing when the description is empty.
+ *
+ * Owned component (not part of the astro-pure theme); it only knows about a
+ * description string, so it stays reusable. The look lives in
+ * `src/assets/styles/description-badge.css` because the category overlay
+ * creates the same node from JavaScript and scoped styles cannot reach it.
+ */
+import '@/assets/styles/description-badge.css'
+
+import { getDescriptionBadgeLabel } from '@/utils/description-badge'
+
+interface Props {
+  /** Raw `post.data.description`; shown as the frontmatter wrote it. */
+  description?: string | null
+}
+
+const { description } = Astro.props
+const label = getDescriptionBadgeLabel(description)
+---
+
+{
+  label && (
+    <span class='description-badge' title={label}>
+      {label}
+    </span>
+  )
+}

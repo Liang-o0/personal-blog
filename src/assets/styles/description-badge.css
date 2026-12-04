@@ -1,0 +1,53 @@
+/**
+ * Description badge (`第12天`, `第1周总结`, `下周预告`, …) — single source of truth
+ * for its look.
+ *
+ * Global by design: `src/components/badges/DescriptionBadge.astro` renders the
+ * badge on the server, while `category-browser-overlay.ts` builds the very same
+ * row in the browser, and Astro scoped styles cannot reach JS-created nodes.
+ * Both consumers import this file, so the badge stays pixel-identical.
+ *
+ * The badge is pinned to the trailing grid line of `.browser-row`
+ * (`grid-template-columns: auto minmax(0, 1fr) auto`), so it always sits at
+ * the far right regardless of how many columns the row grid declares.
+ */
+
+.description-badge {
+  grid-column: -1;
+  justify-self: end;
+  align-self: center;
+  max-width: 8rem;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid hsl(var(--border) / 0.9);
+  border-radius: 999px;
+  background: hsl(var(--muted) / 0.6);
+  color: hsl(var(--muted-foreground));
+  font-size: 0.66rem;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    color 120ms ease,
+    background 120ms ease,
+    border-color 120ms ease;
+}
+
+/* Follow the row's active state (hover / keyboard focus / preview) so the badge
+   never looks detached from the title it belongs to. */
+.browser-row:hover .description-badge,
+.browser-row:focus-visible .description-badge,
+.browser-row.is-previewing .description-badge {
+  border-color: hsl(var(--primary) / 0.3);
+  background: hsl(var(--primary) / 0.14);
+  color: hsl(var(--primary));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .description-badge {
+    transition: none;
+  }
+}

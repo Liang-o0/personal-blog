@@ -1,5 +1,5 @@
 ---
-title: 读 小岛经济学
+title: 读小岛经济学
 description: 第1天
 publishDate: 2026-06-22
 slug: islandeconomics01

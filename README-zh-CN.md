@@ -67,7 +67,7 @@
 
 #### 💬 评论系统
 
-- **Giscus 集成**：基于 GitHub Discussions 的评论系统
+- **Waline 集成**：自建评论系统
 
 #### 📊 Mermaid Integration
 
@@ -177,7 +177,7 @@ Iris 主题 (LemonAdorable/astro-theme-iris)
 
 - 站点基本信息（标题、描述、作者等）
 - 社交链接
-- 评论系统（Giscus/Waline）
+- 评论系统（Waline）
 - 其他主题选项
 
 ### 📄 许可证

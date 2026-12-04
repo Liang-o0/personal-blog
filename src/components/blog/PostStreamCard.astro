@@ -1,0 +1,385 @@
+---
+/**
+ * Blog stream card (`/blog` -> 最近文章).
+ *
+ * 高内聚：卡片自己负责取派生数据（阅读时长 / 分类 / 日期 / 链接）、决定内部布局
+ * （主信息列 + 右侧信息栏）并携带全部样式。
+ * 低耦合：对外只暴露 `post` + `sequence`（可选 `eager`），不依赖页面上的任何
+ * class、全局样式或父级 DOM 结构；页面只负责列表与分页。
+ */
+import { Image } from 'astro:assets'
+import { render, type CollectionEntry } from 'astro:content'
+
+import { Icon } from 'astro-pure/user'
+import { getCategoryLabel, getPostCategory, getPostPath } from '@/utils/content-paths'
+
+interface Props {
+  post: CollectionEntry<'blog'>
+  /** 该文章在整个文章流中的序号，已格式化（例如 "01"）。 */
+  sequence: string
+  /** 首屏第一张卡片的封面图使用 eager 加载。 */
+  eager?: boolean
+}
+
+const { post, sequence, eager = false } = Astro.props
+const { data } = post
+
+const { remarkPluginFrontmatter } = await render(post)
+const readingTime = remarkPluginFrontmatter.minutesRead as string
+
+const category = getPostCategory(post)
+const categoryLabel = getCategoryLabel(category?.split('/').at(-1) ?? category ?? '未分类')
+
+const postDate = data.updatedDate ?? data.publishDate
+const dateLabel = new Intl.DateTimeFormat('zh-CN', {
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit'
+}).format(postDate)
+
+const postPath = getPostPath(post)
+const tags = data.tags.slice(0, 3)
+---
+
+<article
+  class:list={['post-card', data.heroImage && 'has-cover']}
+  style={data.heroImage?.color ? `--post-accent:${data.heroImage.color}` : undefined}
+>
+  <div class='post-card__body'>
+    <div class='post-card__main'>
+      <div class='post-card__meta'>
+        <span class='post-card__index'>{sequence}</span>
+        <time datetime={postDate.toISOString()}>{dateLabel}</time>
+        <span aria-hidden='true'>·</span>
+        <span>{categoryLabel}</span>
+      </div>
+
+      <h3 class='post-card__title'>
+        {data.draft && <span class='post-card__draft'>草稿</span>}
+        <a href={postPath} data-astro-prefetch>{data.title}</a>
+      </h3>
+
+      <p class='post-card__desc'>{data.description}</p>
+    </div>
+
+    <aside class='post-card__aside'>
+      <ul class='post-card__fields' aria-label='阅读信息与标签'>
+        <li class='post-card__field'>
+          <Icon name='time' />{readingTime}
+        </li>
+        {
+          data.language && (
+            <li class='post-card__field'>
+              <Icon name='earth' />
+              {data.language}
+            </li>
+          )
+        }
+        {
+          tags.length > 0 && (
+            <li class='post-card__field post-card__field--tags'>
+              <ul class='post-card__tags' aria-label='文章标签'>
+                {tags.map((tag) => (
+                  <li>
+                    <a href={`/tags/${encodeURIComponent(tag)}`} data-astro-prefetch>
+                      #{tag}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          )
+        }
+      </ul>
+
+      <a class='post-card__read' href={postPath} data-astro-prefetch>
+        阅读全文 <b>→</b>
+      </a>
+    </aside>
+  </div>
+
+  {
+    data.heroImage && (
+      <div class='post-card__cover' aria-hidden='true'>
+        <Image
+          alt={data.heroImage.alt || data.title}
+          loading={eager ? 'eager' : 'lazy'}
+          {...data.heroImage}
+        />
+      </div>
+    )
+  }
+</article>
+
+<style>
+  .post-card {
+    --post-accent: hsl(var(--primary));
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid hsl(var(--border));
+    border-radius: 1.1rem;
+    background:
+      linear-gradient(135deg, hsl(var(--background)), hsl(var(--muted) / 0.28)),
+      hsl(var(--background));
+    transition:
+      border-color 200ms ease,
+      box-shadow 200ms ease,
+      transform 200ms ease;
+  }
+
+  .post-card:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--post-accent) 45%, hsl(var(--border)));
+    box-shadow: 0 14px 34px -30px hsl(var(--foreground) / 0.42);
+  }
+
+  /* 两栏：左侧主信息，右侧信息栏（阅读时长 / 语言 / 标签，各自独占一行） */
+  .post-card__body {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: 1rem;
+    padding: 0.72rem 1rem 0.68rem;
+  }
+
+  .post-card__main {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.24rem;
+  }
+
+  .post-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    color: hsl(var(--muted-foreground));
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+  }
+
+  .post-card__index {
+    color: hsl(var(--primary));
+    font-weight: 700;
+  }
+
+  /* 右侧信息栏：阅读时长 / 语言 / 标签 各占一行，最后是“阅读全文” */
+  .post-card__aside {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.18rem;
+  }
+
+  /* 信息栏字段列表：纵向排列，每个字段各占一行 */
+  .post-card__fields {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.16rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .post-card__field {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.08rem 0.4rem;
+    border: 1px solid hsl(var(--border) / 0.65);
+    border-radius: 999px;
+    color: hsl(var(--muted-foreground));
+    background: hsl(var(--muted) / 0.45);
+    font-size: 0.6rem;
+    line-height: 1.55;
+    white-space: nowrap;
+  }
+
+  .post-card__field :global(svg) {
+    width: 0.72rem;
+    height: 0.72rem;
+  }
+
+  /* 标签字段：整组标签占一行，内部允许换行 */
+  .post-card__field--tags {
+    display: block;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    white-space: normal;
+  }
+
+  .post-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.22rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .post-card__tags a {
+    display: block;
+    padding: 0.08rem 0.4rem;
+    border: 1px solid hsl(var(--border) / 0.65);
+    border-radius: 999px;
+    color: hsl(var(--muted-foreground));
+    background: hsl(var(--muted) / 0.45);
+    font-size: 0.6rem;
+    line-height: 1.55;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .post-card__tags a:hover {
+    border-color: hsl(var(--primary) / 0.4);
+    color: hsl(var(--primary));
+    background: hsl(var(--primary) / 0.1);
+  }
+
+  .post-card__title {
+    margin: 0;
+    font-size: clamp(1rem, 1.9vw, 1.22rem);
+    font-weight: 640;
+    letter-spacing: -0.02em;
+    line-height: 1.32;
+  }
+
+  .post-card__title a {
+    color: hsl(var(--foreground));
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  /* 标题链接铺满整张卡片：卡片任意位置可点，标签/阅读全文再浮到上层 */
+  .post-card__title a::after {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    content: '';
+  }
+
+  .post-card:hover .post-card__title a {
+    color: color-mix(in srgb, var(--post-accent) 78%, hsl(var(--foreground)));
+  }
+
+  .post-card__draft {
+    margin-right: 0.4rem;
+    padding: 0.1rem 0.32rem;
+    border-radius: 0.35rem;
+    color: hsl(var(--destructive));
+    background: hsl(var(--destructive) / 0.1);
+    font-size: 0.58rem;
+    vertical-align: middle;
+  }
+
+  .post-card__desc {
+    display: -webkit-box;
+    overflow: hidden;
+    min-width: 0;
+    margin: 0;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.78rem;
+    line-height: 1.55;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .post-card__read {
+    position: relative;
+    z-index: 3;
+    color: hsl(var(--foreground));
+    font-size: 0.63rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .post-card__read b {
+    transition: transform 180ms ease;
+  }
+
+  .post-card:hover .post-card__read b {
+    transform: translateX(0.18rem);
+  }
+
+  .post-card__cover {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .post-card__cover :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.8;
+    transition:
+      opacity 300ms ease,
+      transform 500ms ease;
+  }
+
+  .post-card__cover::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      hsl(var(--background)) 0%,
+      hsl(var(--background) / 0.96) 34%,
+      hsl(var(--background) / 0.68) 62%,
+      hsl(var(--background) / 0.08) 100%
+    );
+    content: '';
+  }
+
+  .post-card:hover .post-card__cover :global(img) {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+
+  @media (max-width: 767px) {
+    .post-card__body {
+      column-gap: 0.6rem;
+      padding: 0.7rem 0.85rem 0.65rem;
+    }
+
+    /* 窄屏限制信息栏宽度，标签逐行竖排，不挤压标题 */
+    .post-card__aside {
+      max-width: 10rem;
+    }
+
+    .post-card__tags {
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .post-card__cover::after {
+      background: linear-gradient(
+        0deg,
+        hsl(var(--background)) 0%,
+        hsl(var(--background) / 0.94) 45%,
+        hsl(var(--background) / 0.28) 78%,
+        transparent 100%
+      );
+    }
+  }
+
+  @media (max-width: 480px) {
+    .post-card__aside {
+      max-width: 8.5rem;
+    }
+  }
+</style>

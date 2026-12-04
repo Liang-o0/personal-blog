@@ -7,16 +7,14 @@ import { PostPreview } from 'astro-pure/components/pages'
 import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
 import { Button, Icon } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
-
 import BentoGrid from '@/components/bento/BentoGrid.astro'
-import ProfileWidget from '@/components/bento/widgets/ProfileWidget.astro'
 import GithubWidget from '@/components/bento/widgets/GithubWidget.astro'
+import HobbiesWidget from '@/components/bento/widgets/HobbiesWidget.astro'
+import LinksWidget from '@/components/bento/widgets/LinksWidget.astro'
+import ProfileWidget from '@/components/bento/widgets/ProfileWidget.astro'
 import ProjectWidget from '@/components/bento/widgets/ProjectWidget.astro'
 import SkillsWidget from '@/components/bento/widgets/SkillsWidget.astro'
-import HobbiesWidget from '@/components/bento/widgets/HobbiesWidget.astro'
 import SponsorWidget from '@/components/bento/widgets/SponsorWidget.astro'
-import LinksWidget from '@/components/bento/widgets/LinksWidget.astro'
-
 import Section from '@/components/home/Section.astro'
 import config from '@/site-config'
 
@@ -112,7 +110,7 @@ if (!images[imagePath])
         {/* Social Icons */}
         <div class='flex items-center justify-center gap-x-4 mt-3'>
           <a
-            href='https://github.com/LemonAdorable'
+            href='https://github.com/Liang-o0/personal-blog.git'
             target='_blank'
             rel='noopener noreferrer'
             class='group relative p-2.5 rounded-full bg-muted/50 hover:bg-muted transition-all duration-300 hover:scale-110'
@@ -405,11 +403,18 @@ if (!images[imagePath])
 
       // Auto-scroll-to-top: when user scrolls up while in the zone
       // between 10% and 70% of hero height, snap back to top
-      if (!isAutoScrolling && scrollTop < prevScrollY && scrollTop > 0 && scrollTop < heroHeight * 0.7) {
+      if (
+        !isAutoScrolling &&
+        scrollTop < prevScrollY &&
+        scrollTop > 0 &&
+        scrollTop < heroHeight * 0.7
+      ) {
         isAutoScrolling = true
         window.scrollTo({ top: 0, behavior: 'smooth' })
         // Reset flag after animation completes
-        setTimeout(() => { isAutoScrolling = false }, 600)
+        setTimeout(() => {
+          isAutoScrolling = false
+        }, 600)
       }
 
       prevScrollY = scrollTop

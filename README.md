@@ -70,7 +70,7 @@ This project is customized based on [astro-theme-pure](https://github.com/cworld
 
 #### 💬 Comment System
 
-- **Giscus Integration**: Comment system based on GitHub Discussions
+- **Waline Integration**: Self-hosted comment system
 
 #### 📊 Mermaid Integration
 
@@ -180,7 +180,7 @@ Main configuration file is located at `src/site.config.ts`, where you can config
 
 - Basic site information (title, description, author, etc.)
 - Social links
-- Comment system (Giscus/Waline)
+- Comment system (Waline)
 - Other theme options
 
 ### 📄 License

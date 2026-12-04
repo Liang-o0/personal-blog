@@ -40,3 +40,8 @@ bunfig.toml
 .tmp/
 /src/content/blog/test.*
 /test/
+
+
+README-zh-CN.md
+README.md
+AGENTS.md

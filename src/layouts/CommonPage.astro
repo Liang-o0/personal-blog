@@ -1,10 +1,8 @@
 ---
 import type { MarkdownHeading } from 'astro'
-import config from 'virtual:config'
 
 import { TOC } from 'astro-pure/components/pages'
 import PageLayout from '@/layouts/ContentLayout.astro'
-import { Giscus } from '@/components/giscus'
 import ContentPageHero from '@/components/pages/ContentPageHero.astro'
 import { PageInfo } from '@/components/waline'
 
@@ -73,9 +71,7 @@ const pageMode = layout === 'document' ? 'default' : layout
 
   <slot />
 
-  <slot name='bottom' slot='bottom'>
-    {enableComment && config.integ.giscus?.enable && <Giscus class='mt-3 sm:mt-6' />}
-  </slot>
+  <slot name='bottom' slot='bottom' />
 
   <slot name='bottom-sidebar' slot='bottom-sidebar' />
 </PageLayout>

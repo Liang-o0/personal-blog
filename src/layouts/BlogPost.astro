@@ -14,7 +14,6 @@ import ArticleRail from '@/components/blog/ArticleRail.astro'
 import Backlinks from '@/components/blog/Backlinks.astro'
 import CategoryBreadcrumbs from '@/components/blog/CategoryBreadcrumbs.astro'
 import OutgoingLinks from '@/components/blog/OutgoingLinks.astro'
-import { Giscus } from '@/components/giscus'
 import { Comment, PageInfo } from '@/components/waline'
 import type { Backlink } from '@/utils/backlinks'
 import { getPostSlug } from '@/utils/content-paths'
@@ -56,11 +55,10 @@ const articleDate = updatedDate?.toISOString() ?? publishDate.toISOString()
 const primaryColor = data.heroImage?.color ?? '#B19CD9'
 const currentPostSlug = getPostSlug(Astro.props.post)
 
-// Comments: Waline (own server) takes precedence, Giscus stays available as a fallback.
+// Comments: Waline only (self-hosted at comment.britliang.top).
 const useWaline = !!config.integ.waline?.enable
-const useGiscus = !useWaline && !!config.integ.giscus?.enable
-const showComment = !isDraft && enableComment && (useWaline || useGiscus)
-const commentTarget = showComment ? (useWaline ? '#waline' : '#giscus') : undefined
+const showComment = !isDraft && enableComment && useWaline
+const commentTarget = showComment ? '#waline' : undefined
 // The previous blog keyed Waline threads by `/posts/<slug>/`; keep writing to the same
 // thread so history stored on the Waline server is not orphaned by the new `/blog/` URLs.
 const commentPath = `/posts/${currentPostSlug}/`
@@ -119,8 +117,7 @@ const commentPath = `/posts/${currentPostSlug}/`
 
   <Fragment slot='bottom'>
     {/* Comment */}
-    {showComment && useWaline && <Comment path={commentPath} class='mt-3 sm:mt-6' />}
-    {showComment && useGiscus && <Giscus class='mt-3 sm:mt-6' />}
+    {showComment && <Comment path={commentPath} class='mt-3 sm:mt-6' />}
   </Fragment>
 </PageLayout>
 

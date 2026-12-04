@@ -1,5 +1,9 @@
 ---
 import { Icon } from 'astro-pure/user'
+
+// Shared badge look: the rows below are built in JavaScript, so the description
+// badge must come from a global stylesheet instead of scoped styles.
+import '@/assets/styles/description-badge.css'
 ---
 
 <dialog

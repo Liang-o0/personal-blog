@@ -1,12 +1,37 @@
 /*
- * Answer reveal (ported from the previous blog).
+ * Answer reveal —— 答案遮罩（纯 CSS，无 JS）
  *
- * `rehype-answer-reveal.ts` splits "第N天答案：..." into div[data-answer-reveal] and
- * marks the "今天的问题是：" block with [data-question-marker]. The whole effect is
- * CSS-only: as the answer scrolls into view it fades and lifts into place, so the
- * reader sees the question first. Browsers without scroll-driven animations simply
- * show the answer.
+ * 设计契约（本文件唯一依赖的输入，其余一概不管）：
+ *   src/plugins/rehype-answer-reveal.ts 把 "第N天答案：……" 到文末收进一张卡：
+ *
+ *     <div data-answer-reveal="true" class="answer-reveal">
+ *       <input type="checkbox" class="answer-reveal__toggle" id="answer-reveal-1">
+ *       <label class="answer-reveal__label" for="answer-reveal-1">看我的答案 / 收起答案</label>
+ *       <div class="answer-reveal__body">…答案正文…</div>
+ *     </div>
+ *
+ *   并把 "今天的问题是：" 所在的那一块打上 [data-question-marker]。
+ *   样式只认这几个钩子，不认标题、不认文章内容；正文里不需要写任何标记，
+ *   所以新增文章不碰这个文件。
+ *
+ * 状态机（状态只存在那个 checkbox 里，全部由 CSS 完成）：
+ *   默认              → 正文模糊 + 压暗 + 不可选中 + 内部链接不可点
+ *   :hover（有鼠标）   → 临时揭开，鼠标移开自动复原（桌面"偷看"）
+ *   :checked（点击）   → 固定揭开，滚动也不复原（手机唯一方式，桌面也能固定）
+ *   :focus-within      → 键盘 Tab 进正文里的链接时自动揭开
+ *   print              → 开关隐藏，正文清晰
+ *   reduced-motion     → 保留遮罩，只去掉过渡动画
  */
+
+/* ── 1. 手感参数：想调轻/调重，只改这一段 ───────────────────────────── */
+[data-answer-reveal] {
+  --answer-veil-blur: 5px; /* 模糊半径，越大越看不清 */
+  --answer-veil-dim: 0.55; /* 遮罩时的不透明度，越小越暗 */
+  --answer-veil-duration: 260ms; /* 揭开/复原用时，200–300ms 最舒服 */
+  --answer-veil-ease: cubic-bezier(0.22, 1, 0.36, 1); /* ease-out，收尾柔和 */
+}
+
+/* ── 2. 问题锚点：把"今天的问题是："做成左侧竖条引用 ───────────────── */
 [data-question-marker] {
   padding-inline-start: 0.85rem;
   border-inline-start: 3px solid color-mix(in srgb, currentColor 35%, transparent);
@@ -14,39 +39,158 @@
   color: color-mix(in srgb, currentColor 92%, transparent);
 }
 
-.answer-reveal {
+/* ── 3. 卡片外观：常驻样式，不参与模糊，所以卡片轮廓始终清晰 ────── */
+[data-answer-reveal] {
   margin-block: 1.75rem;
   padding: 1rem 1.15rem;
   border-radius: 0.85rem;
+  /* 深色/浅色主题共用一套相对色，不写死灰值 */
   border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
   background: color-mix(in srgb, currentColor 4%, transparent);
 }
 
-.answer-reveal > :first-child {
+/* ── 4. 开关：checkbox 视觉隐藏但保留聚焦，label 就是那颗药丸按钮 ──────
+ * 状态完全靠 checkbox 的 :checked，没有一行 JS；label 通过 for 关联，
+ * 点文字、按空格都能切换，读屏软件读出来是"看我的答案，复选框"。
+ */
+.answer-reveal__toggle {
+  /* sr-only：不占位但仍在 tab 顺序里 */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.answer-reveal__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-block-end: 0.85rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  color: color-mix(in srgb, currentColor 64%, transparent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color 0.2s var(--answer-veil-ease),
+    border-color 0.2s var(--answer-veil-ease);
+}
+
+/* 药丸自带一个指示三角，暗示"点开" */
+.answer-reveal__label::after {
+  content: '▾';
+  font-size: 0.75em;
+  opacity: 0.75;
+  transition: transform 0.2s var(--answer-veil-ease);
+}
+
+.answer-reveal__label:hover {
+  color: color-mix(in srgb, currentColor 90%, transparent);
+  border-color: color-mix(in srgb, currentColor 34%, transparent);
+}
+
+/* 键盘聚焦时把焦点环画在药丸上，而不是那个看不见的 checkbox */
+.answer-reveal__toggle:focus-visible ~ .answer-reveal__label {
+  outline: 2px solid color-mix(in srgb, currentColor 55%, transparent);
+  outline-offset: 2px;
+}
+
+/* 文案切换：未勾选显示"看我的答案"，勾选后显示"收起答案" */
+.answer-reveal__label-close {
+  display: none;
+}
+
+.answer-reveal__toggle:checked ~ .answer-reveal__label .answer-reveal__label-open {
+  display: none;
+}
+
+.answer-reveal__toggle:checked ~ .answer-reveal__label .answer-reveal__label-close {
+  display: inline;
+}
+
+.answer-reveal__toggle:checked ~ .answer-reveal__label::after {
+  transform: rotate(180deg);
+}
+
+/* ── 5. 遮罩状态机 ────────────────────────────────────────────────────
+ * 模糊只作用在 .answer-reveal__body 上：filter 加在卡片上会把边框、圆角、
+ * 底色一起糊掉，卡片变成一团看不清边界的雾；加在正文上则"框清晰、字模糊"。
+ * body 内部只可能是插件切出来的块级元素，不存在裸文本绕过模糊的情况。
+ */
+
+/* 5.1 默认态：糊 + 暗 + 不许选中 + 内部链接不可点（防误触看不见的链接） */
+.answer-reveal__body {
+  filter: blur(var(--answer-veil-blur));
+  opacity: var(--answer-veil-dim);
+  user-select: none;
+  pointer-events: none;
+  transition:
+    filter var(--answer-veil-duration) var(--answer-veil-ease),
+    opacity var(--answer-veil-duration) var(--answer-veil-ease);
+}
+
+[data-answer-reveal] .answer-reveal__body > :first-child {
   margin-block-start: 0;
 }
 
-.answer-reveal > :last-child {
+[data-answer-reveal] .answer-reveal__body > :last-child {
   margin-block-end: 0;
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .answer-reveal {
-      animation: answer-reveal-in linear both;
-      animation-timeline: view();
-      animation-range: entry 5% cover 35%;
-    }
+/* 5.2 揭开条件：点击固定，或正文内部（链接）获得键盘焦点 */
+[data-answer-reveal] > .answer-reveal__toggle:checked ~ .answer-reveal__body,
+[data-answer-reveal] > .answer-reveal__body:focus-within {
+  filter: none;
+  opacity: 1;
+  user-select: text;
+  pointer-events: auto;
+}
+
+/* 悬停偷看只在真有鼠标的设备上启用。
+ * 手机浏览器会把 tap 当成一次"粘住的 hover"，不隔离的话点一下会卡在半开状态。 */
+@media (hover: hover) {
+  [data-answer-reveal]:hover > .answer-reveal__body {
+    filter: none;
+    opacity: 1;
+    user-select: text;
+    pointer-events: auto;
   }
 }
 
-@keyframes answer-reveal-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
+/* ── 6. 降级与兜底 ──────────────────────────────────────────────── */
+
+/* 6.1 打印 / 存 PDF：模糊滤镜在很多打印引擎里会被真的画出来，必须清掉；
+ *     开关在纸上没有意义，一起藏掉。 */
+@media print {
+  .answer-reveal__label,
+  .answer-reveal__toggle {
+    display: none !important;
   }
-  to {
-    opacity: 1;
-    transform: none;
+
+  .answer-reveal__body {
+    filter: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    user-select: auto !important;
+  }
+}
+
+/* 6.2 用户要求减少动效：遮罩照旧，只把过渡去掉，秒开秒合 */
+@media (prefers-reduced-motion: reduce) {
+  .answer-reveal__body,
+  .answer-reveal__label,
+  .answer-reveal__label::after {
+    transition: none;
   }
 }

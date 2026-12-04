@@ -4,7 +4,6 @@ import config from 'virtual:config'
 
 import { Icon, Timeline } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
-import { Giscus } from '@/components/giscus'
 import KnowledgeIndexHero from '@/components/KnowledgeIndexHero.astro'
 import FriendApplyGuide from '@/components/links/FriendApplyGuide.astro'
 import FriendList from '@/components/links/FriendList.astro'
@@ -197,7 +196,10 @@ const meta = {
           <h2 id='neighbor-feed'>邻站动态</h2>
         </header>
 
-        <div id='friend-circle-lite-root' class='not-prose relative opacity-0 transition-opacity duration-300'>
+        <div
+          id='friend-circle-lite-root'
+          class='not-prose relative opacity-0 transition-opacity duration-300'
+        >
           <div class='friend-feed-loading' role='status'>正在获取邻站动态...</div>
         </div>
         <script>
@@ -216,10 +218,10 @@ const meta = {
                 import.meta.env.PUBLIC_FRIEND_CIRCLE_API_URL ??
                 'https://lemonadorable.github.io/friend-circle-lite/',
               page_turning_number: 12,
-              error_img: '/favicon/favicon.gif'
+              error_img: '/favicon/notfound_favicon.svg'
             })
             fc.load()
-            
+
             // Show root after a short delay to ensure styles are applied
             setTimeout(() => {
               root.classList.remove('opacity-0')
@@ -231,8 +233,6 @@ const meta = {
         </script>
       </section>
     </div>
-
-    {config.integ.giscus?.enable && <Giscus class='links-comments' />}
   </main>
 </PageLayout>
 
@@ -476,10 +476,6 @@ const meta = {
   :global(.timeline-event.is-visible) {
     opacity: 1;
     transform: translateY(0);
-  }
-
-  :global(.links-comments) {
-    margin-top: 3rem;
   }
 
   @media (max-width: 640px) {

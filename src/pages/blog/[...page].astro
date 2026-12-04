@@ -1,18 +1,13 @@
 ---
 import type { GetStaticPaths, Page } from 'astro'
-import { Image } from 'astro:assets'
-import { render, type CollectionEntry } from 'astro:content'
+import type { CollectionEntry } from 'astro:content'
 
 import { getBlogCollection, getUniqueTagsWithCount, sortMDByDate } from 'astro-pure/server'
 import { Icon } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
+import PostStreamCard from '@/components/blog/PostStreamCard.astro'
 import KnowledgeIndexHero from '@/components/KnowledgeIndexHero.astro'
-import {
-  getAllCategories,
-  getCategoryLabel,
-  getPostCategory,
-  getPostPath
-} from '@/utils/content-paths'
+import { getAllCategories, getCategoryLabel } from '@/utils/content-paths'
 import config from '@/site-config'
 
 export const prerender = true
@@ -56,23 +51,7 @@ const { page, tags, categories, collectionsCount, categoryCount, tagCount } = As
   tagCount: number
 }
 const pageSize = config.content.blogPageSize ?? 10
-const posts = await Promise.all(
-  page.data.map(async (post) => {
-    const { remarkPluginFrontmatter } = await render(post)
-    return {
-      post,
-      readingTime: remarkPluginFrontmatter.minutesRead as string,
-      category: getPostCategory(post)
-    }
-  })
-)
-
-const formatDate = (date: Date) =>
-  new Intl.DateTimeFormat('zh-CN', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit'
-  }).format(date)
+const posts = page.data
 
 const meta = {
   description: '浏览博客文章、专题分类与持续整理的知识记录',
@@ -86,7 +65,7 @@ const meta = {
       icon='document'
       eyebrow='Writing archive'
       title='博客'
-      description='记录技术实践、阶段思考与持续整理中的知识线索。'
+      description='技术、生活、思考与成长。每一篇都是某段时间的切片。'
       stats={[
         { label: '文章', value: collectionsCount },
         { label: '分类', value: categoryCount },
@@ -144,82 +123,18 @@ const meta = {
             </header>
 
             <ol class='post-list'>
-              {posts.map(({ post, readingTime, category }, index) => {
-                const postDate = post.data.updatedDate ?? post.data.publishDate
-                const categoryLabel = category
-                  ? getCategoryLabel(category.split('/').at(-1) ?? category)
-                  : '未分类'
-                const sequence = String((page.currentPage - 1) * pageSize + index + 1).padStart(
-                  2,
-                  '0'
-                )
-
-                return (
-                  <li>
-                    <article
-                      class:list={['post-card', post.data.heroImage && 'has-cover']}
-                      style={
-                        post.data.heroImage?.color
-                          ? `--post-accent:${post.data.heroImage.color}`
-                          : undefined
-                      }
-                    >
-                      <a class='post-card__main' href={getPostPath(post)} data-astro-prefetch>
-                        <div class='post-card__content'>
-                          <div class='post-card__meta'>
-                            <span>{sequence}</span>
-                            <time datetime={postDate.toISOString()}>{formatDate(postDate)}</time>
-                            <span aria-hidden='true'>·</span>
-                            <span>{categoryLabel}</span>
-                          </div>
-
-                          <h3>
-                            {post.data.draft && <span>草稿</span>}
-                            {post.data.title}
-                          </h3>
-                          <p>{post.data.description}</p>
-
-                          <div class='post-card__footer'>
-                            <span>
-                              <Icon name='time' /> {readingTime}
-                            </span>
-                            {post.data.language && (
-                              <span>
-                                <Icon name='earth' /> {post.data.language}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-
-                        {post.data.heroImage && (
-                          <div class='post-card__cover'>
-                            <Image
-                              alt={post.data.heroImage.alt || post.data.title}
-                              loading={index === 0 ? 'eager' : 'lazy'}
-                              {...post.data.heroImage}
-                            />
-                          </div>
-                        )}
-                      </a>
-
-                      <div class='post-card__bottom'>
-                        {post.data.tags.length > 0 && (
-                          <ul class='post-card__tags' aria-label='文章标签'>
-                            {post.data.tags.slice(0, 3).map((tag) => (
-                              <li>
-                                <a href={`/tags/${encodeURIComponent(tag)}`}>#{tag}</a>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                        <a class='post-card__read' href={getPostPath(post)} data-astro-prefetch>
-                          阅读全文 <b>→</b>
-                        </a>
-                      </div>
-                    </article>
-                  </li>
-                )
-              })}
+              {posts.map((post, index) => (
+                <li>
+                  <PostStreamCard
+                    post={post}
+                    eager={index === 0}
+                    sequence={String((page.currentPage - 1) * pageSize + index + 1).padStart(
+                      2,
+                      '0'
+                    )}
+                  />
+                </li>
+              ))}
             </ol>
 
             {(page.url.prev || page.url.next) && (
@@ -388,208 +303,10 @@ const meta = {
 
     .post-list {
       display: grid;
-      gap: 0.8rem;
+      gap: 0.55rem;
       margin: 0;
       padding: 0;
       list-style: none;
-    }
-
-    .post-card {
-      --post-accent: hsl(var(--primary));
-      position: relative;
-      overflow: hidden;
-      border: 1px solid hsl(var(--border));
-      border-radius: 1.25rem;
-      background:
-        linear-gradient(135deg, hsl(var(--background)), hsl(var(--muted) / 0.28)),
-        hsl(var(--background));
-      transition:
-        border-color 200ms ease,
-        box-shadow 200ms ease,
-        transform 200ms ease;
-    }
-
-    .post-card:hover {
-      transform: translateY(-2px);
-      border-color: color-mix(in srgb, var(--post-accent) 45%, hsl(var(--border)));
-      box-shadow: 0 18px 44px -34px hsl(var(--foreground) / 0.42);
-    }
-
-    .post-card__main {
-      position: relative;
-      display: block;
-      min-height: 11.5rem;
-      color: inherit;
-      text-decoration: none;
-      isolation: isolate;
-    }
-
-    .post-card.has-cover .post-card__main::after {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: linear-gradient(
-        90deg,
-        hsl(var(--background)) 0%,
-        hsl(var(--background) / 0.96) 34%,
-        hsl(var(--background) / 0.68) 62%,
-        hsl(var(--background) / 0.08) 100%
-      );
-      content: '';
-      pointer-events: none;
-    }
-
-    .post-card__content {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      min-width: 0;
-      min-height: 11.5rem;
-      flex-direction: column;
-      padding: 1.35rem 1.5rem 1rem;
-    }
-
-    .post-card__meta {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      color: hsl(var(--muted-foreground));
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-    }
-
-    .post-card__meta > span:first-child {
-      color: hsl(var(--primary));
-      font-weight: 700;
-    }
-
-    .post-card h3 {
-      margin: 0.75rem 0 0.35rem;
-      font-size: clamp(1.25rem, 3vw, 1.65rem);
-      font-weight: 640;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-      transition: color 180ms ease;
-    }
-
-    .post-card:hover h3 {
-      color: color-mix(in srgb, var(--post-accent) 78%, hsl(var(--foreground)));
-    }
-
-    .post-card h3 > span {
-      margin-right: 0.45rem;
-      padding: 0.16rem 0.38rem;
-      border-radius: 0.35rem;
-      color: hsl(var(--destructive));
-      background: hsl(var(--destructive) / 0.1);
-      font-size: 0.62rem;
-      vertical-align: middle;
-    }
-
-    .post-card__content > p {
-      display: -webkit-box;
-      overflow: hidden;
-      margin: 0;
-      color: hsl(var(--muted-foreground));
-      font-size: 0.82rem;
-      line-height: 1.65;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
-    }
-
-    .post-card__footer {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      margin-top: auto;
-      padding-top: 1rem;
-      color: hsl(var(--muted-foreground));
-      font-size: 0.68rem;
-    }
-
-    .post-card__footer span {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-    }
-
-    .post-card__footer :global(svg) {
-      width: 0.85rem;
-      height: 0.85rem;
-    }
-
-    .post-card__read {
-      margin-left: auto;
-      color: hsl(var(--foreground));
-      font-size: 0.68rem;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .post-card__read b {
-      transition: transform 180ms ease;
-    }
-
-    .post-card:hover .post-card__read b {
-      transform: translateX(0.2rem);
-    }
-
-    .post-card__cover {
-      position: absolute;
-      inset: 0;
-      z-index: -2;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .post-card__cover :global(img) {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      opacity: 0.82;
-      transition:
-        opacity 300ms ease,
-        transform 500ms ease;
-    }
-
-    .post-card:hover .post-card__cover :global(img) {
-      opacity: 1;
-      transform: scale(1.025);
-    }
-
-    .post-card__bottom {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0 1.5rem 1.15rem;
-    }
-
-    .post-card__tags {
-      display: flex;
-      min-width: 0;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .post-card__tags a {
-      display: block;
-      padding: 0.22rem 0.5rem;
-      border-radius: 999px;
-      color: hsl(var(--muted-foreground));
-      background: hsl(var(--muted) / 0.65);
-      font-size: 0.64rem;
-      text-decoration: none;
-    }
-
-    .post-card__tags a:hover {
-      color: hsl(var(--primary));
-      background: hsl(var(--primary) / 0.1);
     }
 
     .blog-pagination {
@@ -696,29 +413,6 @@ const meta = {
       .blog-discovery {
         grid-template-columns: 1fr;
       }
-
-      .post-card.has-cover .post-card__main::after {
-        background: linear-gradient(
-          0deg,
-          hsl(var(--background)) 0%,
-          hsl(var(--background) / 0.94) 45%,
-          hsl(var(--background) / 0.28) 78%,
-          transparent 100%
-        );
-      }
-
-      .post-card__cover {
-        bottom: auto;
-        height: 12rem;
-      }
-
-      .post-card__content {
-        padding: 1.1rem 1.15rem 0.9rem;
-      }
-
-      .post-card__bottom {
-        padding-inline: 1.15rem;
-      }
     }
 
     @media (max-width: 480px) {
@@ -726,19 +420,6 @@ const meta = {
         align-items: flex-start;
         flex-direction: column;
         gap: 0.25rem;
-      }
-
-      .post-card__meta {
-        flex-wrap: wrap;
-      }
-
-      .post-card__footer {
-        flex-wrap: wrap;
-      }
-
-      .post-card__read {
-        width: 100%;
-        margin-left: 0;
       }
     }
   </style>

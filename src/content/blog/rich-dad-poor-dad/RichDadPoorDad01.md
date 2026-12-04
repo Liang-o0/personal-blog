@@ -12,6 +12,7 @@ language: 中文
 draft: false
 comment: true
 ---
+穷爸爸富爸爸
 
 第1天：两个爸爸，最大的区别到底是什么？
 

@@ -107,6 +107,28 @@ export class FriendCircle {
     this.createContainers()
   }
 
+  /**
+   * Normalise a feed avatar URL.
+   *
+   * The friend-circle API copies the `avatar` field out of each friend's
+   * `links.json` verbatim, so a relative path such as `/favicon/favicon.gif`
+   * would resolve against *this* origin and 404. Anything that is not an
+   * absolute http(s) URL falls back to `error_img`.
+   */
+  private resolveAvatar(avatar?: string) {
+    const src = (avatar || '').trim()
+    return /^https?:\/\//i.test(src) ? this.escapeHtml(src) : this.config.error_img
+  }
+
+  /**
+   * Inline `onerror` that swaps to `error_img` exactly once and then hides the
+   * element. Without the guard, a missing `error_img` re-triggers `error` on
+   * every retry and loops forever, flooding the dev server with 404s.
+   */
+  private avatarErrorAttr() {
+    return `onerror="if(this.dataset.fb){this.style.display='none'}else{this.dataset.fb='1';this.src='${this.config.error_img}'}"`
+  }
+
   private createContainers() {
     const tip = this.createElement('div', {
       id: 'fc-tip',
@@ -274,11 +296,12 @@ export class FriendCircle {
     if (delay > 0) {
       card.style.animationDelay = `${delay}s`
     }
+    const avatar = this.resolveAvatar(article.avatar)
     card.innerHTML = `
-      <img class="article-background no-lightbox" src="${article.avatar || this.config.error_img}" alt="" aria-hidden="true" onerror="this.style.display='none'">
+      <img class="article-background no-lightbox" src="${avatar}" alt="" aria-hidden="true" onerror="this.style.display='none'">
       <div class="article-content">
         <div class="article-image author-click" title="点击查看作者文章">
-          <img class="no-lightbox" src="${article.avatar || this.config.error_img}" alt="${article.author}" onerror="this.src='${this.config.error_img}'">
+          <img class="no-lightbox" src="${avatar}" alt="${article.author}" ${this.avatarErrorAttr()}>
         </div>
         <div class="article-container">
           <div class="article-meta">
@@ -300,12 +323,13 @@ export class FriendCircle {
   displayRandomArticle() {
     const randomArticle = this.allArticles[Math.floor(Math.random() * this.allArticles.length)]
     if (!randomArticle) return
+    const randomAvatar = this.resolveAvatar(randomArticle.avatar)
     this.randomArticleContainer.innerHTML = `
-      <img class="random-background no-lightbox" src="${randomArticle.avatar || this.config.error_img}" alt="" aria-hidden="true" onerror="this.style.display='none'">
+      <img class="random-background no-lightbox" src="${randomAvatar}" alt="" aria-hidden="true" onerror="this.style.display='none'">
       <div class="random-content">
         <div class="random-title">随机漫游</div>
         <div class="article-image author-click" title="点击查看作者文章">
-          <img class="no-lightbox" src="${randomArticle.avatar || this.config.error_img}" alt="${randomArticle.author}" onerror="this.src='${this.config.error_img}'">
+          <img class="no-lightbox" src="${randomAvatar}" alt="${randomArticle.author}" ${this.avatarErrorAttr()}>
         </div>
         <div class="article-container">
           <div class="article-author author-click" title="点击查看作者文章">${randomArticle.author}</div>
@@ -333,7 +357,7 @@ export class FriendCircle {
   // Enable modal
   showAuthorArticles(author: string, avatar: string, link: string | URL) {
     const authorName = this.escapeHtml(author)
-    const authorAvatar = this.escapeHtml(avatar || this.config.error_img)
+    const authorAvatar = this.resolveAvatar(avatar)
     const siteUrl = new URL(link.toString()).origin
 
     if (!document.getElementById('modal')) {
@@ -342,7 +366,7 @@ export class FriendCircle {
         <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-author-name">
           <div class="modal-header">
             <div class="modal-author">
-              <img class="modal-author-avatar no-lightbox" src="${authorAvatar}" alt="${authorName}">
+              <img class="modal-author-avatar no-lightbox" src="${authorAvatar}" alt="${authorName}" ${this.avatarErrorAttr()}>
               <div class="modal-author-info">
                 <div class="modal-eyebrow">近期文章</div>
                 <a id="modal-author-name" class="modal-author-name-link" href="${siteUrl}" target="_blank" rel="noopener noreferrer">${authorName}</a>

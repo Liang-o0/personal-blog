@@ -1,3 +1,5 @@
+import { getDescriptionBadgeLabel } from '../../utils/description-badge'
+
 type ContentEntry = {
   slug: string
   title: string
@@ -295,8 +297,15 @@ const initialize = () => {
     button.append(copy)
 
     const count = document.createElement('span')
-    count.className = 'row-count'
-    count.textContent = item.type === 'folder' ? '›' : ''
+    const badgeLabel = item.type === 'post' ? getDescriptionBadgeLabel(item.entry.description) : undefined
+    if (badgeLabel) {
+      count.className = 'description-badge'
+      count.textContent = badgeLabel
+      count.title = badgeLabel
+    } else {
+      count.className = 'row-count'
+      count.textContent = item.type === 'folder' ? '›' : ''
+    }
     button.append(count)
 
     button.addEventListener('click', () => selectIndex(index))

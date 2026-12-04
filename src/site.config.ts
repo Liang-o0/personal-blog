@@ -3,15 +3,15 @@ import type { CardListData, Config, IntegrationUserConfig, ThemeUserConfig } fro
 export const theme: ThemeUserConfig = {
   // [Basic]
   /** Title for your website. Will be used in metadata and as browser tab title. */
-  title: '灵的梦境',
+  title: "Liang's Space",
   /** Will be used in index page & copyright declaration */
-  author: 'Ling',
+  author: 'Liang',
   /** Description metadata for your website. Can be used in page metadata. */
-  description: '愿美梦成真',
+  description: 'Nice To Meet You!',
   /** The default favicon for your site which should be a path to an image in the `public/` directory. */
-  favicon: '/favicon/favicon.gif',
+  favicon: '/favicon/favicon.svg',
   /** The default social card image for your site which should be a path to an image in the `public/` directory. */
-  socialCard: '/images/social-card.png',
+  socialCard: '/images/avatar.webp',
   /** Specify the default language for this site. */
   locale: {
     lang: 'zh-CN',
@@ -26,7 +26,7 @@ export const theme: ThemeUserConfig = {
   },
   /** Set a logo image to show in the homepage. */
   logo: {
-    src: '/src/assets/avatar.png',
+    src: '/src/assets/avatar.webp',
     alt: 'Avatar'
   },
 
@@ -65,12 +65,6 @@ export const theme: ThemeUserConfig = {
     year: `© ${new Date().getFullYear()}`,
     // year: `© 2019 - ${new Date().getFullYear()}`,
     links: [
-      // Registration link
-      {
-        title: '萌ICP备20250550号',
-        link: 'https://icp.gov.moe/?keyword=20250550',
-        style: 'text-sm' // Uno/TW CSS class
-      },
       // Privacy Policy link
       {
         title: 'Site Policy',
@@ -122,7 +116,7 @@ export const integ: IntegrationUserConfig = {
       { name: 'Name', val: theme.title },
       { name: 'Desc', val: theme.description || 'Null' },
       { name: 'Link', val: 'https://britliang.top/' },
-      { name: 'Avatar', val: 'https://britliang.top/favicon/favicon.gif' }
+      { name: 'Avatar', val: 'https://britliang.top/favicon/favicon.svg' }
     ],
     // Cache avatars in `public/avatars/` to improve user experience.
     cacheAvatar: false
@@ -175,17 +169,6 @@ export const integ: IntegrationUserConfig = {
     }
     // More client options: https://waline.js.org/en/reference/client/props.html
     // (search, pageview, reaction, placeholder, imageUploader, ...)
-  },
-  // Giscus comment system configuration
-  // Disabled: the theme default points at the upstream author's Discussions repo,
-  // so enabling it as-is would post this blog's comments into someone else's repo.
-  // Fill in your own repo/repoId/category/categoryId (https://giscus.app) to turn it on.
-  giscus: {
-    enable: false,
-    repo: 'LemonAdorable/lemonadorable.github.io',
-    repoId: 'R_kgDOLJXF6A',
-    category: 'Announcements',
-    categoryId: 'DIC_kwDOLJXF6M4Ccs4x'
   }
 }
 

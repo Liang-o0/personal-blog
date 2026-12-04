@@ -24,11 +24,11 @@ const socialImageURL = new URL(ogImage ? ogImage : config.socialCard, Astro.url)
 
 {/* Preconnect hints for third-party origins */}
 <link rel='preconnect' href='https://cdn.jsdelivr.net' crossorigin />
-<link rel='preconnect' href='https://giscus.app' crossorigin />
 <link rel='dns-prefetch' href='https://dummyjson.com' />
 
-{/* Icons / Favicon */}
-<link rel='icon' type='image/gif' href='/favicon/favicon.gif' />
+{/* Icons / Favicon: driven by `theme.favicon` in src/site.config.ts */}
+<link rel='icon' type={config.favicon.type} href='/favicon/favicon_title.svg' />
+{/*config.favicon.href*/}
 
 {/* Font preloads */}
 <Font cssVariable='--font-satoshi' preload={[{ subset: 'latin', style: 'normal' }]} />
