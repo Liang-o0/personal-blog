@@ -22,5 +22,8 @@
 /posts/              /blog             301
 /posts               /blog             301
 
-# Existing pages keep working at the new no-trailing-slash URLs
-/about/              /about           301
+# NOTE: do not add a rule that strips the trailing slash from a page that
+# already exists (e.g. `/about/  /about  301`). Astro's static build emits
+# `about/index.html`, so Cloudflare Pages answers `/about` with its own
+# 308 to `/about/`; a rule sending `/about/` back to `/about` closes the loop
+# and the browser gives up with ERR_TOO_MANY_REDIRECTS.
