@@ -1,6 +1,6 @@
 ---
 title: 365天思想实验
-description: 第七天
+description: 第7天
 publishDate: 2026-06-04
 slug: 365thoughtexperiments07
 tags:

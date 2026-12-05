@@ -1,6 +1,6 @@
 ---
 title: 365天思想实验
-description: 第十三天
+description: 第13天
 publishDate: 2026-06-10
 slug: 365thoughtexperiments13
 tags:

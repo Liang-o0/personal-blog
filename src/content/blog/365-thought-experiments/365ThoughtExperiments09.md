@@ -1,6 +1,6 @@
 ---
 title: 365天思想实验
-description: 第九天
+description: 第9天
 publishDate: 2026-06-06
 slug: 365thoughtexperiments09
 tags:

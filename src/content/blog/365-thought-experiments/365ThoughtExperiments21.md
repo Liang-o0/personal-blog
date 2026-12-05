@@ -1,6 +1,6 @@
 ---
 title: 365天思想实验
-description: 第二十一天
+description: 第21天
 publishDate: 2026-06-18
 slug: 365thoughtexperiments21
 tags:

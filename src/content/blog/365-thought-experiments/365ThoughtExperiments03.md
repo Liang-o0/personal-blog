@@ -1,6 +1,6 @@
 ---
 title: 365天思想实验
-description: 第三天
+description: 第3天
 publishDate: 2026-05-31
 slug: 365thoughtexperiments03
 tags:

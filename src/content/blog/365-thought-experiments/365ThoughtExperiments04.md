@@ -1,6 +1,6 @@
 ---
 title: 365天思想实验
-description: 第四天
+description: 第4天
 publishDate: 2026-06-01
 slug: 365thoughtexperiments04
 tags:

@@ -1,6 +1,6 @@
 ---
 title: 365天思想实验
-description: 第六天
+description: 第6天
 publishDate: 2026-06-03
 slug: 365thoughtexperiments06
 tags:

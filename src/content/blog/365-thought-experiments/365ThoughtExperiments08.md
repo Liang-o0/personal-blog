@@ -1,6 +1,6 @@
 ---
 title: 365天思想实验
-description: 第八天
+description: 第8天
 publishDate: 2026-06-05
 slug: 365thoughtexperiments08
 tags:

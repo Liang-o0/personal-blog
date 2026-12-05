@@ -1,6 +1,6 @@
 ---
 title: 365天思想实验
-description: 第十天
+description: 第10天
 publishDate: 2026-06-07
 slug: 365thoughtexperiments10
 tags:

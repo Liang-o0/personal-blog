@@ -1,6 +1,6 @@
 ---
 title: 365天思想实验
-description: 第二天
+description: 第2天
 publishDate: 2026-05-30
 slug: 365thoughtexperiments02
 tags:
