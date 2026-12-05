@@ -1,6 +1,6 @@
 ---
 title: 读小岛经济学
-description: 第1周总结
+description: 本周总结
 publishDate: 2026-06-27
 slug: islandeconomics-summary01
 tags:
