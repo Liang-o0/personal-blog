@@ -11,6 +11,7 @@ tags:
 language: 中文
 draft: false
 comment: true
+author: Jack要加油
 ---
 
 第4天思考：穷爸爸富爸爸

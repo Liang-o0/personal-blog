@@ -9,6 +9,7 @@ tags:
 language: 中文
 draft: false
 comment: true
+author: Jack要加油
 ---
 
 6月25日365天思想实验，第28天

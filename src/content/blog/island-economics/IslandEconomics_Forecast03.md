@@ -11,6 +11,7 @@ tags:
 language: 中文
 draft: false
 comment: true
+author: Jack要加油
 ---
 
 小岛经济学

@@ -11,6 +11,7 @@ tags:
 language: 中文
 draft: false
 comment: true
+author: Jack要加油
 ---
 
 前两天我们讲到，小岛上的人每天靠手抓鱼，一天只能抓一条，刚好够吃。后来有个人开始储蓄，省下一点鱼，让自己有时间去做捕鱼工具

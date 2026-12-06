@@ -11,6 +11,7 @@ tags:
 language: 中文
 draft: false
 comment: true
+author: Jack要加油
 ---
 
 小岛上，最开始大家每天只能抓一条鱼，而且这条鱼当天就要吃掉。看起来他们每天都很努力，但其实一直停留在原地。
