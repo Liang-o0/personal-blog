@@ -35,6 +35,11 @@ const blog = defineCollection({
         .optional(),
       tags: z.array(z.string()).default([]).transform(removeDupsAndLowerCase),
       language: z.string().optional(),
+      /**
+       * Per-post author override. Falls back to the global `author` in
+       * src/site.config.ts when omitted, so existing posts need no change.
+       */
+      author: z.string().optional(),
       /** Optional stable URL independent from the content file location. */
       slug: z
         .string()

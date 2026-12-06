@@ -16,10 +16,12 @@ interface Props<T extends CollectionKey> {
   class?: string
 }
 
-const {
-  data: { heroImage, title, publishDate },
-  class: className
-} = Astro.props
+const { data, class: className } = Astro.props
+const { heroImage, title, publishDate } = data
+
+// Per-post `author` (src/content.config.ts) wins, otherwise the site-wide
+// `author` from src/site.config.ts.
+const author = (data as { author?: string }).author ?? config.author
 
 const image = typeof heroImage?.src === 'string' ? heroImage?.src : (heroImage?.src?.src ?? '')
 
@@ -28,7 +30,7 @@ const shares = {
     link: `http://service.weibo.com/share/share.php?url=${Astro.url}&title=${title}&pic=${image}`
   },
   x: {
-    link: `https://x.com/intent/tweet?text='${title}'&url='${Astro.url}'&via='${config.author}'`
+    link: `https://x.com/intent/tweet?text='${title}'&url='${Astro.url}'&via='${author}'`
   },
   bluesky: {
     link: `https://bsky.app/intent/compose?text=${title}%0A${Astro.url}`
@@ -54,7 +56,7 @@ const shares = {
   <div class='flex flex-row flex-wrap justify-start gap-x-5 gap-y-1 sm:gap-x-8'>
     <div class='flex gap-x-2 sm:flex-col'>
       <span>Author</span>
-      <span class='text-sm text-foreground max-sm:place-self-center'>{config.author}</span>
+      <span class='text-sm text-foreground max-sm:place-self-center'>{author}</span>
     </div>
     {
       publishDate && (
