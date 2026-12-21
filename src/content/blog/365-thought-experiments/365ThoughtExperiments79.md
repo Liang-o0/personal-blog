@@ -9,7 +9,7 @@ tags:
 language: 中文
 draft: false
 comment: true
-author: Jack要加油
+author: douyin@Jack要加油
 ---
 
 8月18日365天思想实验，第79天 

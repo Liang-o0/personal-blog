@@ -11,7 +11,7 @@ tags:
 language: 中文
 draft: false
 comment: true
-author: Jack要加油
+author: douyin@Jack要加油
 ---
 穷爸爸富爸爸
 

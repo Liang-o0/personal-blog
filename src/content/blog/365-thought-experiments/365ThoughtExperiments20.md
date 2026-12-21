@@ -9,7 +9,7 @@ tags:
 language: 中文
 draft: false
 comment: true
-author: Jack要加油
+author: douyin@Jack要加油
 ---
 
 365天思想买验，第20天。
