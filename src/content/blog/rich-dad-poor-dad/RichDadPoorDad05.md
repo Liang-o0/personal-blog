@@ -1,5 +1,5 @@
 ---
-title: 读穷爸爸富爸爸
+title: 读《穷爸爸富爸爸》
 description: 第5天
 publishDate: 2026-09-04
 slug: richdadpoordad05
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-穷爸爸富爸爸
+## 穷爸爸富爸爸
 第5天思考：到底什么叫让钱为你工作?
 
 假设两个人，各自攒下了10万元

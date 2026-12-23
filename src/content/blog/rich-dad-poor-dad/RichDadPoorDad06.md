@@ -1,5 +1,5 @@
 ---
-title: 读穷爸爸富爸爸
+title: 读《穷爸爸富爸爸》
 description: 第6天
 publishDate: 2026-09-07
 slug: richdadpoordad06
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-穷爸爸富爸爸  
+## 穷爸爸富爸爸  
 第6天思考
 
 有两个年轻人，都攒下了20万元  

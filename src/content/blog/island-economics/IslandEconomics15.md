@@ -1,5 +1,5 @@
 ---
-title: 读小岛经济学
+title: 读《小岛经济学》
 description: 第15天
 publishDate: 2026-07-10
 slug: islandeconomics15
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-小岛经济学
+## 小岛经济学
 读小岛经济学第15天 
 
 银行怎么赚钱-小岛经济学今日提问

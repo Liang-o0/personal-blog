@@ -1,5 +1,5 @@
 ---
-title: 读小岛经济学
+title: 读《小岛经济学》
 description: 第12天
 publishDate: 2026-07-07
 slug: islandeconomics12
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-小岛经济学
+## 小岛经济学
 读小岛经济学第12天 
 
 通胀怎么来的-小岛经济学今日提问

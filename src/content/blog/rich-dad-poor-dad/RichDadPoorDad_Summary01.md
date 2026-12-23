@@ -1,5 +1,5 @@
 ---
-title: 读穷爸爸富爸爸
+title: 读《穷爸爸富爸爸》
 description: 第1周总结
 publishDate: 2026-09-05
 slug: richdadpoordad-summary01
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-穷爸爸富爸爸
+## 穷爸爸富爸爸
 
 第一周穷爸爸富爸爸总结：为什么有些人收入越来越高，却还是不敢停
 

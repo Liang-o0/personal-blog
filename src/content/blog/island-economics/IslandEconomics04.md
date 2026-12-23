@@ -1,5 +1,5 @@
 ---
-title: 读小岛经济学
+title: 读《小岛经济学》
 description: 第4天
 publishDate: 2026-06-25
 slug: islandeconomics04
@@ -14,9 +14,9 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-小岛经济学
+## 小岛经济学
 
-读小岛经济学 第四天
+读小岛经济学 第4天
 
 小岛上，有个人想做捕鱼工具。但问题是，做工具需要时间。做工具的这一天，他可能就不能像以前一样去抓鱼。
 

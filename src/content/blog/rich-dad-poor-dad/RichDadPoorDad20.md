@@ -1,5 +1,5 @@
 ---
-title: 读穷爸爸富爸爸
+title: 读《穷爸爸富爸爸》
 description: 第20天(终篇)
 publishDate: 2026-09-25
 slug: richdadpoordad20
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-穷爸爸富爸爸  
+## 穷爸爸富爸爸  
 第20天思考:  
 
 到底拥有多少钱，才算财务自由?

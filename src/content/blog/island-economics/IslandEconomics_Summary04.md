@@ -1,5 +1,5 @@
 ---
-title: 读小岛经济学
+title: 读《小岛经济学》
 description: 总结
 publishDate: 2026-07-17
 slug: islandeconomics-summary04
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-小岛经济学
+## 小岛经济学
 
 如果只能记住这本书，我希望你记住这十句-小岛经济学 总结
 

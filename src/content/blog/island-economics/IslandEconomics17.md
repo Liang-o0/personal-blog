@@ -1,5 +1,5 @@
 ---
-title: 读小岛经济学
+title: 读《小岛经济学》
 description: 第17天
 publishDate: 2026-07-14
 slug: islandeconomics17
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-小岛经济学
+## 小岛经济学
 读小岛经济学第17天 
 
 经济为什么会繁荣?读小岛经济学今日提问

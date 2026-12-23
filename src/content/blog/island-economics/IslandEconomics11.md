@@ -1,5 +1,5 @@
 ---
-title: 读小岛经济学
+title: 读《小岛经济学》
 description: 第11天
 publishDate: 2026-07-06
 slug: islandeconomics11
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-小岛经济学
+## 小岛经济学
 读小岛经济学第11天 
 
 关于钱变多的提问-读小岛经济学

@@ -1,5 +1,5 @@
 ---
-title: 读穷爸爸富爸爸
+title: 读《穷爸爸富爸爸》
 description: 第17天
 publishDate: 2026-09-22
 slug: richdadpoordad17
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-穷爸爸富爸爸  
+## 穷爸爸富爸爸  
 第17天思考:  
 
 有了钱到底应该先存，还是投资?

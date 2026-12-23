@@ -38,7 +38,8 @@ type HastNode = {
 }
 
 const NUMBER = '[0-9０-９零〇一二两三四五六七八九十百千万]+'
-const ANSWER_MARKER = new RegExp(`(?:第\\s*)?${NUMBER}\\s*天答案\\s*[:：]`)
+// 识别「第N天答案」「今日答案」「今天答案」等写法，冒号可省略。
+const ANSWER_MARKER = new RegExp(`(?:(?:第\\s*${NUMBER}\\s*天|今[日天])答案)\\s*[:：]?`)
 const QUESTION_MARKER = '今天的问题是：'
 const BLOCK_TAGS = new Set([
   'address',

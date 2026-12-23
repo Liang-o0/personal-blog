@@ -1,5 +1,5 @@
 ---
-title: 读穷爸爸富爸爸
+title: 读《穷爸爸富爸爸》
 description: 第3周总结
 publishDate: 2026-09-19
 slug: richdadpoordad-summary03
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-穷爸爸富爸爸
+## 穷爸爸富爸爸
 
 穷爸爸富爸爸第三周总结：如果钱全部没有了，你还剩下什么?
 

@@ -1,5 +1,5 @@
 ---
-title: 读穷爸爸富爸爸
+title: 读《穷爸爸富爸爸》
 description: 第14天
 publishDate: 2026-09-17
 slug: richdadpoordad14
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-穷爸爸富爸爸  
+## 穷爸爸富爸爸  
 第14天思考:  
 
 一套房子，正常情况卖100w，但房主急需资金，希望80万尽快卖掉

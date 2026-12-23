@@ -1,5 +1,5 @@
 ---
-title: 读穷爸爸富爸爸
+title: 读《穷爸爸富爸爸》
 description: 第13天
 publishDate: 2026-09-16
 slug: richdadpoordad13
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-穷爸爸富爸爸  
+## 穷爸爸富爸爸  
 第13天思考:  
 
 为什么真正懂钱的人，一定会研究规则?

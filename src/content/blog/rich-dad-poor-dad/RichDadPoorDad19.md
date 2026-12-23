@@ -1,5 +1,5 @@
 ---
-title: 读穷爸爸富爸爸
+title: 读《穷爸爸富爸爸》
 description: 第19天
 publishDate: 2026-09-24
 slug: richdadpoordad19
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-穷爸爸富爸爸  
+## 穷爸爸富爸爸  
 第19天思考:  
 
 如果今天一切清零、你会怎么重新开始?

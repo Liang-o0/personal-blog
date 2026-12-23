@@ -1,5 +1,5 @@
 ---
-title: 读穷爸爸富爸爸
+title: 读《穷爸爸富爸爸》
 description: 第15天
 publishDate: 2026-09-18
 slug: richdadpoordad15
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-穷爸爸富爸爸  
+## 穷爸爸富爸爸  
 第15天思考:  
 
 年轻的时候，工资重要，还是学到东西更重要?

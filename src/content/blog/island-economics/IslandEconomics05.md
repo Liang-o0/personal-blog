@@ -1,5 +1,5 @@
 ---
-title: 读小岛经济学
+title: 读《小岛经济学》
 description: 第5天
 publishDate: 2026-06-26
 slug: islandeconomics05
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-小岛经济学
+## 小岛经济学
 读小岛经济学第5天
 
 小岛上的人省下一点鱼，花时间做捕鱼工具。这个过程其实很有意思，他没有把所有鱼都吃掉，也没有把多余的时间拿去享受，而是用今天的一点牺牲，换未来更强的捕鱼能力。

@@ -1,5 +1,5 @@
 ---
-title: 读小岛经济学
+title: 读《小岛经济学》
 description: 下周预告
 publishDate: 2026-07-05
 slug: islandeconomics-forecast03
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-小岛经济学
+## 小岛经济学
 
 读懂小岛经济学这周五篇预告
 

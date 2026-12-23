@@ -1,5 +1,5 @@
 ---
-title: 读穷爸爸富爸爸
+title: 读《穷爸爸富爸爸》
 description: 第4天
 publishDate: 2026-09-03
 slug: richdadpoordad04
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-第4天思考：穷爸爸富爸爸
+## 第4天思考：穷爸爸富爸爸
 为什么只靠努力工作，很难获得真正的自由?
 
 有两个人，都特努力

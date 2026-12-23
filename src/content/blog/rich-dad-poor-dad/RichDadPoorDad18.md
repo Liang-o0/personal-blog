@@ -1,5 +1,5 @@
 ---
-title: 读穷爸爸富爸爸
+title: 读《穷爸爸富爸爸》
 description: 第18天
 publishDate: 2026-09-23
 slug: richdadpoordad18
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-穷爸爸富爸爸  
+## 穷爸爸富爸爸  
 第18天思考:  
 
 这本书里哪些东西千万不能机械照搬?

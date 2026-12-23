@@ -1,5 +1,5 @@
 ---
-title: 读穷爸爸富爸爸
+title: 读《穷爸爸富爸爸》
 description: 第3天
 publishDate: 2026-09-02
 slug: richdadpoordad03
@@ -13,7 +13,7 @@ draft: false
 comment: true
 author: douyin@Jack要加油
 ---
-穷爸爸富爸爸
+## 穷爸爸富爸爸
 
 第3天：
 一个年轻人25岁，找到了一份不错的工作

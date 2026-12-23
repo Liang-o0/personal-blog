@@ -1,5 +1,5 @@
 ---
-title: 读小岛经济学
+title: 读《小岛经济学》
 description: 第14天
 publishDate: 2026-07-09
 slug: islandeconomics14
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-小岛经济学
+## 小岛经济学
 读小岛经济学第14天 
 
 欠款为什么会越滚越大的提问-30天读懂小岛经济学

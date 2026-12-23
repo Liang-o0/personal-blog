@@ -1,5 +1,5 @@
 ---
-title: 读小岛经济学
+title: 读《小岛经济学》
 description: 第2天
 publishDate: 2026-06-23
 slug: islandeconomics02
@@ -13,6 +13,8 @@ draft: false
 comment: true
 author: douyin@Jack要加油
 ---
+## 小岛经济学
+读小岛经济学第2天
 
 小岛上，最开始大家每天只能抓一条鱼，而且这条鱼当天就要吃掉。看起来他们每天都很努力，但其实一直停留在原地。
 

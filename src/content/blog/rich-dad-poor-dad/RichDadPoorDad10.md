@@ -1,5 +1,5 @@
 ---
-title: 读穷爸爸富爸爸
+title: 读《穷爸爸富爸爸》
 description: 第10天
 publishDate: 2026-09-11
 slug: richdadpoordad10
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-穷爸爸富爸爸  
+## 穷爸爸富爸爸  
 第10天思考:  
 
 假设两个25岁的年轻人，每个月收入都是1万元  

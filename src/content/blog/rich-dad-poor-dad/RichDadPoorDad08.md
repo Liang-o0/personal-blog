@@ -1,5 +1,5 @@
 ---
-title: 读穷爸爸富爸爸
+title: 读《穷爸爸富爸爸》
 description: 第8天
 publishDate: 2026-09-09
 slug: richdadpoordad08
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-穷爸爸富爸爸  
+## 穷爸爸富爸爸  
 第8天思考:  
 
 假设有一个年轻人，刚工作的时候，每个月收入8000元  

@@ -1,5 +1,5 @@
 ---
-title: 读穷爸爸富爸爸
+title: 读《穷爸爸富爸爸》
 description: 第1天
 publishDate: 2026-08-31
 slug: richdadpoordad01
@@ -13,7 +13,7 @@ draft: false
 comment: true
 author: douyin@Jack要加油
 ---
-穷爸爸富爸爸
+## 穷爸爸富爸爸
 
 第1天：两个爸爸，最大的区别到底是什么？
 

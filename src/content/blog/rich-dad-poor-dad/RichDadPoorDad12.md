@@ -1,5 +1,5 @@
 ---
-title: 读穷爸爸富爸爸
+title: 读《穷爸爸富爸爸》
 description: 第12天
 publishDate: 2026-09-15
 slug: richdadpoordad12
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-穷爸爸富爸爸  
+## 穷爸爸富爸爸  
 第12天思考:  
 
 假设你的朋友开了一家餐厅，他特别兴奋地告诉你：我这个月营业额30万!

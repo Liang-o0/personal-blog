@@ -1,5 +1,5 @@
 ---
-title: 读穷爸爸富爸爸
+title: 读《穷爸爸富爸爸》
 description: 下周预告
 publishDate: 2026-09-06
 slug: richdadpoordad-forecast02
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-穷爸爸富爸爸
+## 穷爸爸富爸爸
 
 穷爸爸富爸爸第二周预告：第一周，我们一直在讨论为什么有些人收入越来越高，却还是不敢停止工作?
 

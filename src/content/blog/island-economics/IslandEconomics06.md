@@ -1,5 +1,5 @@
 ---
-title: 读小岛经济学
+title: 读《小岛经济学》
 description: 第6天
 publishDate: 2026-06-29
 slug: islandeconomics06
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-小岛经济学
+## 小岛经济学
 读小岛经济学第6天
 
 小岛上，如果一个人想做捕鱼工具，但他手里没有多余的鱼，就可能会向别人借鱼

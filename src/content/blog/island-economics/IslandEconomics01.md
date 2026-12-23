@@ -1,5 +1,5 @@
 ---
-title: 读小岛经济学
+title: 读《小岛经济学》
 description: 第1天
 publishDate: 2026-06-22
 slug: islandeconomics01
@@ -14,7 +14,8 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-小岛经济学
+## 小岛经济学
+读小岛经济学第1天
 
 岛上有几个人，每天靠抓鱼生活。最开始，他们没有工具，只能用手抓鱼。一个人一天辛辛苦苦，只能抓到一条鱼，而这一条鱼刚好够他当天吃掉。
 

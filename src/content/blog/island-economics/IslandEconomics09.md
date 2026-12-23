@@ -1,5 +1,5 @@
 ---
-title: 读小岛经济学
+title: 读《小岛经济学》
 description: 第9天
 publishDate: 2026-07-02
 slug: islandeconomics09
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-小岛经济学
+## 小岛经济学
 读小岛经济学第9天 
 
 商业和交易是占便宜还是真的创造了价值/读懂小岛经济学第九天提问

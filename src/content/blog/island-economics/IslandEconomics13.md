@@ -1,5 +1,5 @@
 ---
-title: 读小岛经济学
+title: 读《小岛经济学》
 description: 第13天
 publishDate: 2026-07-08
 slug: islandeconomics13
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-小岛经济学
+## 小岛经济学
 读小岛经济学第13天 
 
 管理者的钱哪里来-读小岛经济学提问

@@ -1,5 +1,5 @@
 ---
-title: 读小岛经济学
+title: 读《小岛经济学》
 description: 本周总结
 publishDate: 2026-07-04
 slug: islandeconomics-summary02
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-小岛经济学
+## 小岛经济学
 
 读懂小岛经济学 本周总结
 

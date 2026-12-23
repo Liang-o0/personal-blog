@@ -1,5 +1,5 @@
 ---
-title: 读穷爸爸富爸爸
+title: 读《穷爸爸富爸爸》
 description: 第2周总结
 publishDate: 2026-09-12
 slug: richdadpoordad-summary02
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-穷爸爸富爸爸
+## 穷爸爸富爸爸
 
 穷爸爸富爸爸第二周总结：赚到的钱，最后到底去了哪里?
 

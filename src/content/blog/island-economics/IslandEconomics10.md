@@ -1,5 +1,5 @@
 ---
-title: 读小岛经济学
+title: 读《小岛经济学》
 description: 第10天
 publishDate: 2026-07-03
 slug: islandeconomics10
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-小岛经济学
+## 小岛经济学
 读小岛经济学第10天 
 
 关于货币的产生/读懂小岛经济学第十天提问

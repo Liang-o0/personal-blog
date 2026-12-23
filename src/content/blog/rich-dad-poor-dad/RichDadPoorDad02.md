@@ -1,5 +1,5 @@
 ---
-title: 读穷爸爸富爸爸
+title: 读《穷爸爸富爸爸》
 description: 第2天
 publishDate: 2026-09-01
 slug: richdadpoordad02
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-穷爸爸富爸爸
+## 穷爸爸富爸爸
 第2天：为什么工资越来越高，却不一定越来越富?
 
 两个年轻人，今年都30岁。

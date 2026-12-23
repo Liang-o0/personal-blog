@@ -1,5 +1,5 @@
 ---
-title: 读小岛经济学
+title: 读《小岛经济学》
 description: 第8天
 publishDate: 2026-07-01
 slug: islandeconomics08
@@ -14,7 +14,7 @@ comment: true
 author: douyin@Jack要加油
 ---
 
-小岛经济学
+## 小岛经济学
 读小岛经济学第8天
 
 小岛上，一开始每个人都要自己抓鱼、自己做工具、自己解决所有问题。看起来每个人都很独立，但效率其实很低
