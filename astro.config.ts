@@ -105,7 +105,10 @@ export default defineConfig({
           content: { type: 'text', value: '#' }
         }
       ],
-      rehypeAnswerReveal
+      // Astro 内容层缓存按「markdown 原文 digest + 配置序列化结果」判断是否重渲染，
+      // 而函数插件在 JSON 序列化时会变成 null，所以只改插件代码不会让旧缓存失效。
+      // 检测规则变化时把 version 加一，重启 dev / 构建时会清空内容缓存并重新渲染。
+      [rehypeAnswerReveal, { version: 2 }]
     ],
     // https://docs.astro.build/en/guides/syntax-highlighting/
     shikiConfig: {
